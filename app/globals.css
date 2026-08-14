@@ -1,0 +1,1354 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --accent-teal: #146C94;
+  --accent-teal-soft: #E4F0F8;
+  --accent-indigo: #3B4E9E;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(19,41,79,0.045) 1px, transparent 0),
+    linear-gradient(180deg, #F7FAFD 0%, #F2F6FC 340px);
+  background-size: 22px 22px, 100% 100%;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #D7E1EF transparent;
+}
+
+/* ---------- App chrome (non-print) ---------- */
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-header {
+  background: radial-gradient(120% 200% at 0% 0%, #2568A6 0%, #13294F 45%, #081B3D 100%);
+  position: relative;
+  overflow: hidden;
+}
+.app-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(600px 200px at 85% -20%, rgba(29,94,156,0.25), transparent 70%),
+    radial-gradient(400px 160px at 10% 120%, rgba(47,124,182,0.18), transparent 70%);
+  pointer-events: none;
+}
+
+/* Header action buttons — self-contained (no reliance on Tailwind
+   !important overrides on top of .btn-primary/.btn-secondary, which was
+   silently losing the background color on some builds). */
+.btn-header-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  background: rgba(255,255,255,0.06);
+  color: #F2F6FC;
+  border: 1px solid rgba(242,246,252,0.25);
+  font-weight: 600;
+  font-size: 0.82rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  backdrop-filter: blur(4px);
+  transition: background .15s ease, border-color .15s ease, transform .12s ease;
+}
+.btn-header-ghost:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(242,246,252,0.4);
+  transform: translateY(-1px);
+}
+
+.btn-header-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  background: linear-gradient(135deg, #3D8AC4 0%, #2568A6 55%, #1D5E9C 100%);
+  color: #F2F6FC;
+  border: 1px solid rgba(0,0,0,0.05);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2), 0 8px 18px -8px rgba(61,138,196,0.6);
+  transition: filter .15s ease, transform .12s ease, box-shadow .15s ease;
+}
+.btn-header-cta:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.22), 0 12px 24px -8px rgba(61,138,196,0.75);
+}
+@media (min-width: 640px) {
+  .btn-header-ghost, .btn-header-cta { font-size: 0.86rem; padding: 0.6rem 1.1rem; }
+}
+
+.btn-danger-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  background: #fff;
+  color: #8C4A34;
+  border: 1px solid rgba(140,74,52,0.35);
+  font-weight: 600;
+  font-size: 0.78rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  transition: background .15s ease, border-color .15s ease;
+}
+.btn-danger-outline:hover { background: #FBEDE7; border-color: rgba(140,74,52,0.55); }
+
+.btn-danger-solid {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  background: linear-gradient(135deg, #A85A3F 0%, #8C4A34 100%);
+  color: #FBEDE7;
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px -6px rgba(140,74,52,0.6);
+  transition: filter .15s ease;
+}
+.btn-danger-solid:hover { filter: brightness(1.08); }
+.btn-danger-solid:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.card {
+  background: #fff;
+  border: 1px solid #D7E1EF;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(19,41,79,0.06), 0 8px 24px -12px rgba(19,41,79,0.15);
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  padding-left: 1.35rem !important;
+}
+.stat-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--accent-bar, #1D5E9C);
+  border-radius: 12px 0 0 12px;
+}
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 6px rgba(19,41,79,0.08), 0 14px 30px -14px rgba(19,41,79,0.25);
+}
+
+/* Tiny, tucked-away print shortcut on a stat card (e.g. Pending) — meant
+   to be discoverable, not shouty, so it's low-opacity until hovered. */
+.stat-card-action {
+  font-size: 0.78rem;
+  line-height: 1;
+  opacity: 0.45;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.stat-card-action:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.label-eyebrow {
+  font-family: var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  color: #1D5E9C;
+  font-weight: 600;
+}
+
+.input-field {
+  width: 100%;
+  border: 1px solid #D7E1EF;
+  background: #FFFEFB;
+  border-radius: 7px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.9rem;
+  color: #13294F;
+  transition: border-color .15s, box-shadow .15s;
+}
+.input-field:focus {
+  outline: none;
+  border-color: #1D5E9C;
+  box-shadow: 0 0 0 3px rgba(29,94,156,0.15);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #1D4A78 0%, #13294F 60%, #081B3D 100%);
+  color: #F2F6FC;
+  font-weight: 600;
+  font-size: 0.82rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(19,41,79,0.15), 0 8px 16px -8px rgba(19,41,79,0.35);
+  transition: transform .12s ease, box-shadow .15s ease, filter .15s ease;
+}
+@media (min-width: 640px) {
+  .btn-primary, .btn-secondary { font-size: 0.86rem; padding: 0.6rem 1.1rem; }
+}
+.btn-primary:hover { filter: brightness(1.12); transform: translateY(-1px); box-shadow: 0 2px 4px rgba(19,41,79,0.18), 0 12px 22px -8px rgba(19,41,79,0.4); }
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:disabled { opacity: 0.5; transform: none; cursor: not-allowed; }
+
+.btn-secondary {
+  background: #fff;
+  color: #13294F;
+  border: 1px solid #D7E1EF;
+  font-weight: 600;
+  font-size: 0.82rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  transition: border-color .15s, background .15s, transform .12s ease;
+}
+.btn-secondary:hover { border-color: #1D5E9C; background: #EFF5FC; transform: translateY(-1px); }
+
+.btn-ghost {
+  color: #57708F;
+  font-weight: 600;
+  font-size: 0.82rem;
+  transition: color .15s ease;
+}
+.btn-ghost:hover { color: var(--accent-teal); }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+.pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.8;
+}
+.pill-received  { background: #EEF1F5; color: #4A5A6B; }
+.pill-satisfactory { background: #FDF1D9; color: #A9791B; }
+.pill-po { background: #E4EEFA; color: #2560A8; }
+.pill-invoice { background: #F1E7E1; color: #B15A3B; }
+.pill-paid { background: #E0F3EA; color: #1E8A57; }
+
+/* Editable status dropdown that looks like a .pill badge — used on the
+   dashboard table so status can be changed inline without opening the MR. */
+.pill-select {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.24rem 1.5rem 0.24rem 0.65rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' fill='none' stroke='%23667085' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.55rem center;
+  background-size: 0.55rem;
+  transition: filter .15s ease, box-shadow .15s ease;
+}
+.pill-select:hover { filter: brightness(0.94); }
+.pill-select:focus { outline: none; box-shadow: 0 0 0 2px rgba(29,94,156,0.35); }
+
+/* Bulk "change status for all selected rows" dropdown in the table toolbar —
+   styled like btn-secondary so it sits naturally next to Export/Print/Delete. */
+.pill-select-bulk {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.4rem 1.75rem 0.4rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border, #D8DEE6);
+  background-color: #fff;
+  color: #1D2939;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' fill='none' stroke='%23667085' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  background-size: 0.55rem;
+  transition: border-color .15s ease, background-color .15s ease, transform .15s ease;
+}
+.pill-select-bulk:hover { border-color: #1D5E9C; background-color: #EFF5FC; transform: translateY(-1px); }
+.pill-select-bulk:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* ---------- Auth screens (login / signup / verify) ---------- */
+
+.auth-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 1024px) {
+  .auth-shell { grid-template-columns: 1.05fr 1fr; }
+}
+
+.auth-brand {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(120% 200% at 0% 0%, #2568A6 0%, #13294F 45%, #081B3D 100%);
+  color: #F2F6FC;
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+@media (min-width: 1024px) {
+  .auth-brand { padding: 3rem 3.25rem; }
+}
+.auth-brand::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(600px 260px at 90% -10%, rgba(29,94,156,0.28), transparent 70%),
+    radial-gradient(420px 220px at -5% 115%, rgba(47,124,182,0.2), transparent 70%);
+  pointer-events: none;
+}
+.auth-brand::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(242,246,252,0.07) 1px, transparent 0);
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+.auth-brand > * { position: relative; z-index: 1; }
+
+.auth-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.auth-brand-mark img {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  background: rgba(242,246,252,0.94);
+  padding: 4px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2), 0 8px 20px -8px rgba(0,0,0,0.5);
+}
+
+.auth-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.auth-feature-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(61,138,196,0.22), rgba(61,138,196,0.08));
+  border: 1px solid rgba(61,138,196,0.35);
+  color: #3D8AC4;
+}
+
+.auth-form-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.25rem;
+}
+@media (min-width: 640px) {
+  .auth-form-side { padding: 3rem 2rem; }
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 26rem;
+  background: #fff;
+  border: 1px solid #D7E1EF;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(19,41,79,0.06), 0 24px 48px -24px rgba(19,41,79,0.3);
+  padding: 2rem 1.75rem;
+}
+@media (min-width: 640px) {
+  .auth-card { padding: 2.5rem 2.25rem; }
+}
+
+.auth-alert-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #8C4A34;
+  background: #FBEDE7;
+  border: 1px solid rgba(140,74,52,0.25);
+  border-radius: 8px;
+  padding: 0.65rem 0.8rem;
+}
+
+.auth-alert-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #1E8A57;
+  background: #E0F3EA;
+  border: 1px solid rgba(30,138,87,0.25);
+  border-radius: 8px;
+  padding: 0.65rem 0.8rem;
+}
+
+.auth-otp-input {
+  width: 100%;
+  border: 1px solid #D7E1EF;
+  background: #FFFEFB;
+  border-radius: 10px;
+  padding: 0.85rem 0.75rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: 0.55em;
+  text-indent: 0.55em;
+  color: #13294F;
+  transition: border-color .15s, box-shadow .15s;
+}
+.auth-otp-input:focus {
+  outline: none;
+  border-color: #1D5E9C;
+  box-shadow: 0 0 0 3px rgba(29,94,156,0.15);
+}
+
+/* ---------- Dashboard search bar ---------- */
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #fff;
+  border: 1px solid #D7E1EF;
+  border-radius: 12px;
+  padding: 0.7rem 0.9rem;
+  box-shadow: 0 1px 2px rgba(19,41,79,0.05), 0 10px 26px -18px rgba(19,41,79,0.35);
+  transition: border-color .15s, box-shadow .15s;
+}
+.search-bar:focus-within {
+  border-color: #1D5E9C;
+  box-shadow: 0 0 0 3px rgba(29,94,156,0.14), 0 10px 26px -18px rgba(19,41,79,0.35);
+}
+.search-bar-icon {
+  color: #1D5E9C;
+  flex-shrink: 0;
+}
+.search-bar-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.94rem;
+  color: #13294F;
+  font-family: var(--font-body);
+}
+.search-bar-input::placeholder {
+  color: #9AA3AD;
+}
+.search-bar-scope {
+  display: flex;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+.search-bar-scope-chip {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #1D5E9C;
+  background: #E3ECF7;
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.search-bar-scope-chip:hover {
+  background: #ECE1C4;
+}
+.search-bar-scope-chip-active {
+  background: var(--accent-teal);
+  color: #EAF6F4;
+  border-color: var(--accent-teal);
+}
+.search-bar-clear {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: #8792A0;
+  background: #F0EEE6;
+  font-size: 0.7rem;
+  transition: background .15s, color .15s;
+}
+.search-bar-clear:hover {
+  background: #E3E0D4;
+  color: #13294F;
+}
+
+@media (max-width: 640px) {
+  .search-bar-scope { display: none; }
+}
+
+/* Monospaced number "chip" used for MR/PR/PO/Invoice No cells on the
+   dashboard table — subtle pill background so IDs read as data, not text,
+   and a highlighted variant for whichever field the live search matched. */
+.num-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.5rem;
+  border-radius: 6px;
+  background: #EFF5FC;
+  border: 1px solid transparent;
+}
+.num-chip-hit {
+  background: #E3ECF7;
+  border-color: #D9C48E;
+}
+.search-hit {
+  background: #EFC94C;
+  color: #13294F;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+/* MR list table scrolls horizontally on narrow screens — a soft right-edge
+   fade hints there's more to scroll instead of the table just cutting off. */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 767px) {
+  .card .overflow-x-auto {
+    position: relative;
+  }
+  .card .overflow-x-auto table {
+    min-width: 720px;
+  }
+}
+.row-checkbox {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  accent-color: #1D5E9C;
+  cursor: pointer;
+}
+tr.row-selected {
+  background: #FBF6E8;
+}
+tr.row-selected:hover {
+  background: #F7EFD9;
+}
+.selection-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #13294F;
+  background: #E3ECF7;
+  border: 1px solid #D9C48E;
+  border-radius: 999px;
+  padding: 0.25rem 0.55rem 0.25rem 0.7rem;
+}
+.selection-pill-clear {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(19,41,79,0.08);
+  color: #13294F;
+  font-size: 0.6rem;
+  transition: background .15s;
+}
+.selection-pill-clear:hover {
+  background: rgba(19,41,79,0.16);
+}
+
+/* ---------- Print documents ---------- */
+/* Every document root uses .doc-page. On screen it's a bounded, shadowed
+   "sheet of paper" preview; in print it becomes exactly one Letter/A4 page
+   with no browser headers/footers, margins zeroed and controlled internally. */
+
+.doc-page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  background: #fff;
+  padding: 45mm 18mm 20mm 18mm;
+  box-shadow: 0 2px 8px rgba(19,41,79,0.08), 0 20px 40px -20px rgba(19,41,79,0.25);
+  font-family: var(--font-body);
+  color: #111;
+  font-size: 10.5pt;
+  line-height: 1.4;
+}
+
+.doc-page.compact {
+  font-size: 9.3pt;
+  line-height: 1.3;
+}
+
+/* Documents that print their own DUHS header (Satisfactory Note) don't sit
+   on pre-printed letterhead stationery, so they skip the big 45mm top gap
+   that Quotation / Invoice / the two comparative quotations reserve for it. */
+.doc-page.no-gap {
+  padding-top: 20mm;
+}
+
+/* Contingent Bill: dense, content-heavy voucher that must land on one A4
+   sheet from its own printed title down to "PREPARED BY" — every mm of
+   top gap is content the compact tiers below would otherwise have to
+   shrink to make room for, so this skips the letterhead gap entirely and
+   keeps a slim, uniform margin all around instead (same size on all four
+   sides — top/bottom match left/right). */
+.doc-page.contingent {
+  padding: 12mm;
+  height: 297mm;
+  max-height: 297mm;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+@media print {
+  .doc-page.contingent {
+    height: 297mm;
+    max-height: 297mm;
+    min-height: 0;
+    overflow: hidden;
+    /* The generic .doc-page print rule below (45mm top padding, meant for
+       letterhead stationery) has the same selector specificity and comes
+       later in the file, so it was winning and blowing the contingent
+       voucher's real padding out to 45mm/18mm/20mm/18mm at print time —
+       while the on-screen preview (and the JS auto-fit scale computed
+       from it) used the real 12mm padding. That mismatch pushed the
+       actual content past the bottom of the fixed 297mm box, which
+       print then clipped almost entirely — the "blank page" bug.
+       !important pins it back to the real margin so print always
+       matches what's shown on screen. */
+    padding: 12mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Auto-fit wrapper (see components/AutoFitPage.tsx): the outer box fills
+   whatever space is left inside .doc-page.contingent, and the inner box —
+   the real content at its natural size — gets scaled down by exactly the
+   ratio needed to fit that space. No preset font-size tiers, no character
+   counting guesswork: it always lands on the exact scale the content
+   actually needs, whether that's 1 (fits already) or something smaller.
+   Width is fixed at 100% and never changed by script, so the measured
+   height always matches what actually gets scaled — nothing at the
+   bottom gets clipped. */
+.autofit-outer {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+.autofit-inner {
+  width: 100%;
+}
+
+.doc-page.compact-more {
+  font-size: 8.3pt;
+  line-height: 1.2;
+}
+
+.doc-page.compact-xl {
+  font-size: 7.4pt;
+  line-height: 1.12;
+}
+
+/* Extra tiers below are for the Comparative Statement only, whose row
+   count/description length varies a lot more than the other documents
+   (single-item MRs vs. multi-particular MRs with a dozen+ lines). These
+   keep shrinking font + padding together so a heavy statement still lands
+   on one A4 sheet instead of spilling onto a second page. */
+.doc-page.compact-2xl {
+  font-size: 6.6pt;
+  line-height: 1.05;
+}
+
+.doc-page.compact-3xl {
+  font-size: 6pt;
+  line-height: 1;
+}
+
+/* Comparative Statement: plain A4 sheet (not letterhead), printed
+   LANDSCAPE — matches the reference COMPARATIVE_PAGE.xlsx layout, whose
+   own page setup is landscape. It's a plain A4 sheet (not letterhead),
+   so it carries its own DUHS logo + title header (.duhs-header) instead
+   of relying on the 45mm letterhead gap the other documents reserve, and
+   a thin outer border around the whole sheet — same as the boxed A1:J18
+   range in the reference workbook, where every row is bordered. width/
+   height are pinned to the full A4-landscape sheet with overflow hidden
+   as a last-resort safety net — the .compact-* tiers on this same element
+   (picked in the page component from row count + description length) are
+   what actually keep everything, including the signatures, on the single
+   page. This still uses the ordinary @page: A4 size, just swapped to
+   landscape only for this document via the named "page" below, so every
+   other print page keeps printing portrait. */
+.doc-page.comparative {
+  width: 297mm;
+  min-height: 210mm;
+  max-height: 210mm;
+  padding: 8mm 10mm;
+  overflow: hidden;
+  border: 1.5px solid #111;
+  font-family: Calibri, Candara, 'Segoe UI', Optima, Arial, sans-serif;
+}
+@media print {
+  .doc-page.comparative {
+    page: comparative-landscape;
+    width: 100%;
+    height: 210mm;
+    min-height: 0;
+    max-height: 210mm;
+    padding: 8mm 10mm;
+    border: 1.5px solid #111;
+  }
+  @page comparative-landscape {
+    size: A4 landscape;
+    margin: 0;
+  }
+}
+
+/* Comparative quotation letters (Slot II Nescon-style / Slot III
+   Maaz-style): same hard last-resort safety net as Invoice/Quotation,
+   Satisfactory Note and Comparative Statement, on top of the compact-*
+   tiers picked from row count + description length in the page. Keeps
+   the normal top/bottom gap but guarantees the sheet never exceeds one
+   A4 page, however many particulars are added. */
+.doc-page.cq-letter {
+  max-height: 297mm;
+  overflow: hidden;
+}
+@media print {
+  .doc-page.cq-letter {
+    height: 297mm;
+    max-height: 297mm;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+/* Invoice / Quotation (shared BillDocument): same hard last-resort safety
+   net as the Satisfactory Note and Comparative Statement, on top of the
+   compact-* tiers picked from row count + description length in the
+   component. Keeps the normal letterhead padding (top/bottom gap for the
+   pre-printed stationery) but guarantees the sheet never exceeds one A4
+   page, however many particulars are added. */
+.doc-page.bill {
+  max-height: 297mm;
+  overflow: hidden;
+}
+@media print {
+  .doc-page.bill {
+    height: 297mm;
+    max-height: 297mm;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+/* Satisfactory Note: as with the Comparative Statement, this is a hard
+   last-resort safety net on top of the compact-* font/padding tiers picked
+   in the page component. Whatever the row count or description length,
+   the sheet is pinned to exactly one A4 page and anything that still
+   doesn't fit is clipped rather than pushed onto a second page. */
+.doc-page.satisfactory {
+  max-height: 297mm;
+  overflow: hidden;
+  padding: 16mm 16mm 14mm 16mm;
+}
+@media print {
+  .doc-page.satisfactory {
+    height: 297mm;
+    max-height: 297mm;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+.no-print { }
+
+/* Combined multi-document print (app/print/combined) — each selected
+   document is wrapped in one of these, stacked with breathing room on
+   screen and one-doc-per-sheet when actually printed. */
+.combined-doc-wrap {
+  margin-bottom: 24px;
+}
+.combined-doc-wrap:last-child {
+  margin-bottom: 0;
+}
+@media print {
+  .combined-doc-wrap {
+    margin-bottom: 0;
+    page-break-after: always;
+  }
+  .combined-doc-wrap:last-child {
+    page-break-after: auto;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  html, body {
+    background: #fff !important;
+    background-image: none !important;
+    margin: 0;
+    padding: 0;
+  }
+  .no-print { display: none !important; }
+  /* The print pages wrap their document in a "py-8 px-4" spacer div for
+     on-screen breathing room around the page preview. That padding was
+     never zeroed for print, so it added roughly 17mm of extra height on
+     top of a .doc-page that's pinned to exactly 297mm — enough to push
+     the whole block past what fits on one sheet. With page-break-inside:
+     avoid also set below, the browser doesn't split it; it shoves the
+     entire block onto a second page and leaves the first one blank,
+     which is the "blank page" bug. Zeroing it here means the doc-page's
+     own 297mm is the only thing being measured, so it always lands
+     exactly on one page. */
+  .py-8.px-4 { padding: 0 !important; }
+  .doc-page {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    box-shadow: none;
+    /* Generous top margin so nothing prints over the pre-printed letterhead
+       stationery — content starts well below where the physical letterhead
+       artwork sits. Bottom/side margins keep normal page breathing room. */
+    padding: 45mm 18mm 20mm 18mm;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+  }
+
+}
+
+/* Comparative quotation letters (the two competitor quotes attached as
+   evidence): each uses a different font from our own Quotation/Invoice, and
+   from each other, so the three documents are visibly distinct. */
+.doc-page.cq-nescon {
+  font-family: 'Century Gothic', 'CenturyGothic', 'AppleGothic', sans-serif;
+}
+.doc-page.cq-maaz {
+  font-family: 'Book Antiqua', 'Palatino Linotype', 'Palatino', serif;
+}
+.doc-page.cq-alhabib {
+  font-family: 'Cambria', 'Georgia', 'Times New Roman', serif;
+}
+
+/* Al Habib comparative quote: the table sits flush inside a thick outer
+   box, so the table's own top/left/right outer cell borders would double
+   up right next to the box border. Strip just those outer edges — every
+   internal row/column divider (and the bottom edge, which is an internal
+   divider before the words/signature area) stays as-is. */
+.cq-alhabib-boxed-table tr:first-child th {
+  border-top: none;
+}
+.cq-alhabib-boxed-table tr td:first-child,
+.cq-alhabib-boxed-table tr th:first-child {
+  border-left: none;
+}
+.cq-alhabib-boxed-table tr td:last-child,
+.cq-alhabib-boxed-table tr th:last-child {
+  border-right: none;
+}
+
+/* ---------- Exact-format helpers (match the reference DOCX/XLSX as-is) ---------- */
+
+/* Plain two-line business-letter header used on Invoice / Quotation:
+   " Director" / "Works and Services Department" ... "NTN# ..." etc.
+   No big company banner — these are printed on pre-printed letterhead paper. */
+.doc-header-plain {
+  font-size: 0.98em;
+  margin-bottom: 14px;
+}
+.doc-header-plain .row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+/* DUHS logo + centered title header, used on the Satisfactory Note and
+   Comparative Statement (these are issued by DUHS, not the vendor). */
+.duhs-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid #111;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+.duhs-header img {
+  width: 52px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.duhs-header .duhs-title {
+  flex: 1;
+  text-align: center;
+}
+.duhs-header .duhs-title .l1 {
+  font-weight: 700;
+  font-size: 1.2em;
+  letter-spacing: 0.01em;
+}
+.duhs-header .duhs-title .l2 {
+  font-weight: 700;
+  font-size: 1.05em;
+  margin-top: 2px;
+}
+
+/* Bordered Ref / Date row — used on the Comparative Statement (an Excel-grid
+   document where this row really is a bordered table row). */
+.doc-refdate {
+  border: 1px solid #111;
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 8px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.doc-page.compact .doc-refdate { padding: 4px 7px; margin-bottom: 10px; }
+.doc-page.compact-more .doc-refdate { padding: 3px 6px; margin-bottom: 8px; }
+.doc-page.compact-xl .doc-refdate { padding: 2px 6px; margin-bottom: 6px; }
+.doc-page.compact-2xl .doc-refdate { padding: 2px 5px; margin-bottom: 4px; }
+.doc-page.compact-3xl .doc-refdate { padding: 1px 5px; margin-bottom: 3px; }
+
+.doc-page.compact .doc-table { margin-top: 7px; margin-bottom: 7px; }
+.doc-page.compact-more .doc-table { margin-top: 5px; margin-bottom: 5px; }
+.doc-page.compact-xl .doc-table { margin-top: 4px; margin-bottom: 4px; }
+.doc-page.compact-2xl .doc-table { margin-top: 3px; margin-bottom: 3px; }
+.doc-page.compact-3xl .doc-table { margin-top: 2px; margin-bottom: 2px; }
+
+/* Plain (borderless) Ref / Date line — used on the Satisfactory Note, which
+   is a plain business letter in the reference DOCX with no box around it. */
+.doc-refdate-plain {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.doc-title-underline {
+  text-align: center;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-bottom: 10px;
+}
+
+/* Contingent bill: dense voucher-style rows */
+.voucher-row {
+  display: flex;
+  border-bottom: 1px solid #111;
+}
+.voucher-row:first-child { border-top: 1px solid #111; }
+.voucher-row > div {
+  padding: 4px 6px;
+  border-right: 1px solid #111;
+}
+.voucher-row > div:last-child { border-right: none; }
+
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+.doc-table th, .doc-table td {
+  border: 1px solid #111;
+  padding: 6px 8px;
+  vertical-align: top;
+}
+.doc-table th {
+  background: #E7EEF7;
+  font-weight: 700;
+  font-size: 0.92em;
+  text-align: center;
+}
+
+/* Tighter cell padding to go with the compact font tiers, so a Comparative
+   Statement with many particular rows has a real shot at fitting one page
+   instead of just shrinking text while the padding stays the same. */
+.doc-page.compact .doc-table th, .doc-page.compact .doc-table td {
+  padding: 4px 6px;
+}
+.doc-page.compact-more .doc-table th, .doc-page.compact-more .doc-table td {
+  padding: 3px 5px;
+}
+.doc-page.compact-xl .doc-table th, .doc-page.compact-xl .doc-table td {
+  padding: 2px 4px;
+}
+.doc-page.compact-2xl .doc-table th, .doc-page.compact-2xl .doc-table td {
+  padding: 1.5px 3px;
+}
+.doc-page.compact-3xl .doc-table th, .doc-page.compact-3xl .doc-table td {
+  padding: 1px 2px;
+}
+
+/* Contingent Bill: one continuous bordered voucher table (matches the
+   reference XLSX, which is a single unbroken box from the title down to
+   "PREPARED BY", with grid lines throughout). Border weight bumped up to
+   match the XLSX's "medium" grid — noticeably thicker than the hairline
+   grid used on the other doc tables. */
+.voucher-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border: 2.5px solid #111;
+  margin-top: 6px;
+}
+.voucher-table td {
+  border: 1.75px solid #111;
+  padding: 5px 7px;
+  vertical-align: top;
+}
+.v-title {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.08em;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.v-subtitle {
+  font-size: 0.8em;
+  font-weight: 600;
+  margin-top: 2px;
+}
+.v-plain p {
+  margin-bottom: 4px;
+}
+.v-plain p:last-child {
+  margin-bottom: 0;
+}
+/* Particulars description cell (the long paragraph of what's being
+   billed) — this is usually the single biggest chunk of text on the
+   voucher, so a tighter line-height here buys back the most vertical
+   space for the least visual cost, without touching font size or any
+   other cell. */
+.v-desc {
+  line-height: 1.15;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+/* Shrinks voucher-table cell padding in step with the .compact-* font-size
+   tiers above, same idea as the .doc-table overrides — so a Contingent
+   Bill with many particular rows compresses enough to still land on one
+   A4 sheet instead of spilling onto a second page. */
+.doc-page.compact .voucher-table td { padding: 4px 6px; }
+.doc-page.compact-more .voucher-table td { padding: 3px 5px; }
+.doc-page.compact-xl .voucher-table td { padding: 2px 4px; }
+.doc-page.compact-2xl .voucher-table td { padding: 1.5px 3px; }
+.doc-page.compact-3xl .voucher-table td { padding: 1px 2px; }
+
+/* Blank space reserved above "Signature & Stamp" and the four
+   Coordinator/Accounts/Auditor/Finance sign-off cells, so there's actual
+   room to physically sign and stamp above the printed label — matches the
+   blank rows the reference XLSX leaves above those cells. Uses a min-height
+   (not a plain height) so it can't collapse to nothing, and only tapers
+   modestly at the denser compact tiers instead of vanishing, since the
+   whole point of this space is to stay usable even on a packed bill. */
+.voucher-table td.v-sign-space { padding-top: 105px; }
+.doc-page.compact .voucher-table td.v-sign-space { padding-top: 82px; }
+.doc-page.compact-more .voucher-table td.v-sign-space { padding-top: 64px; }
+.doc-page.compact-xl .voucher-table td.v-sign-space { padding-top: 50px; }
+.doc-page.compact-2xl .voucher-table td.v-sign-space { padding-top: 39px; }
+.doc-page.compact-3xl .voucher-table td.v-sign-space { padding-top: 30px; }
+/* Same fix for the empty div used inside the four sign-off cells (not a
+   td itself, so it keeps the plain class selector — nothing overrides it
+   there since the compact padding overrides only target voucher-table td). */
+div.v-sign-space { padding-top: 105px; }
+.doc-page.compact div.v-sign-space { padding-top: 82px; }
+.doc-page.compact-more div.v-sign-space { padding-top: 64px; }
+.doc-page.compact-xl div.v-sign-space { padding-top: 50px; }
+.doc-page.compact-2xl div.v-sign-space { padding-top: 39px; }
+.doc-page.compact-3xl div.v-sign-space { padding-top: 30px; }
+
+/* Short signature line sitting right above "Signature & Stamp" — marks
+   exactly where the pen goes, inside the blank space the padding above
+   just made. Right-aligned since the label itself is right-aligned. */
+.v-sign-line {
+  width: 220px;
+  margin-left: auto;
+  border-top: 1.5px solid #111;
+  margin-bottom: 4px;
+}
+
+/* Deptt. Code / Dated label rows: a bit more vertical breathing room than
+   the default cell padding, and consistent between the two, matching the
+   evenly spaced look of the reference XLSX rows instead of sitting
+   cramped right on top of each other. Same specificity fix as above. */
+.voucher-table td.v-row-pad { padding-top: 0; padding-bottom: 12px; }
+.doc-page.compact .voucher-table td.v-row-pad { padding-top: 0; padding-bottom: 14px; }
+.doc-page.compact-more .voucher-table td.v-row-pad { padding-top: 0; padding-bottom: 10px; }
+.doc-page.compact-xl .voucher-table td.v-row-pad { padding-top: 0; padding-bottom: 8px; }
+.doc-page.compact-2xl .voucher-table td.v-row-pad { padding-top: 0; padding-bottom: 6px; }
+.doc-page.compact-3xl .voucher-table td.v-row-pad { padding-top: 0; padding-bottom: 4px; }
+
+/* Column picker popover for the "Pending" stat card's Excel export —
+   lets the user tick only the columns they want in the downloaded
+   sheet instead of always getting every column. */
+.pending-cols-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  width: min(220px, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
+  background: #fff;
+  border: 1px solid #D7E1EF;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(19,41,79,0.08), 0 16px 32px -12px rgba(19,41,79,0.22);
+  padding: 12px;
+}
+
+.pending-col-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-top: 4px;
+  margin-top: 4px;
+  border-top: 1px dashed #E4DCC8;
+}
+
+.pending-col-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: #13294F;
+  padding: 3px 2px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.pending-col-row:hover {
+  background: #EFF5FC;
+}
+
+.pending-col-row-all {
+  font-weight: 600;
+}
+
+/* Confirm popover for bulk-deleting selected MR rows from the dashboard
+   table — asks for an explicit confirmation before anything is removed. */
+.delete-confirm-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  width: min(280px, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
+  background: #fff;
+  border: 1px solid #D7E1EF;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(19,41,79,0.08), 0 16px 32px -12px rgba(19,41,79,0.22);
+  padding: 12px;
+}
+
+.delete-confirm-word {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: #8C4A34;
+  background: #FBEDE7;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+/* Excel-style "funnel" trigger next to a sortable column header — sits
+   right beside the sort arrow, lights up blue whenever that column has an
+   active filter applied so it's obvious at a glance which columns are
+   narrowed down. */
+.col-filter-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  font-size: 0.7rem;
+  line-height: 1;
+  opacity: 0.45;
+  transition: opacity 0.15s, background 0.15s, color 0.15s;
+}
+.col-filter-trigger:hover {
+  opacity: 1;
+  background: #DCE8F7;
+}
+.col-filter-trigger-active {
+  opacity: 1;
+  background: #1D5E9C;
+  color: #fff;
+}
+
+/* The dropdown itself — an Excel-style value picker: search box, a
+   "select all" row, a scrollable checkbox list with per-value counts, and
+   Clear / OK actions. Positioned under the header cell it belongs to. */
+.col-filter-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 4px;
+  z-index: 40;
+  width: min(260px, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
+  background: #fff;
+  border: 1px solid #D7E1EF;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(19,41,79,0.08), 0 16px 32px -12px rgba(19,41,79,0.22);
+  padding: 10px;
+  text-transform: none;
+  font-weight: 400;
+  letter-spacing: normal;
+  color: #13294F;
+}
+
+.col-filter-search-wrap {
+  margin-bottom: 8px;
+}
+
+.col-filter-search {
+  width: 100%;
+  font-size: 0.82rem;
+  padding: 6px 8px;
+  border: 1px solid #D7E1EF;
+  border-radius: 6px;
+  background: #F7FAFD;
+}
+.col-filter-search:focus {
+  outline: none;
+  border-color: #1D5E9C;
+  background: #fff;
+}
+
+.col-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  padding: 3px 4px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.col-filter-row:hover {
+  background: #EFF5FC;
+}
+.col-filter-row-all {
+  font-weight: 600;
+  border-bottom: 1px dashed #E4DCC8;
+  padding-bottom: 6px;
+  margin-bottom: 4px;
+}
+
+.col-filter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.col-filter-row span:first-of-type {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.col-filter-count {
+  font-size: 0.7rem;
+  color: #7C8AA0;
+  font-family: var(--font-mono);
+}
+
+.col-filter-blank {
+  font-style: italic;
+  color: #7C8AA0;
+}
+
+.col-filter-empty {
+  font-size: 0.8rem;
+  color: #7C8AA0;
+  text-align: center;
+  padding: 10px 0;
+}
+
+.col-filter-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #E4DCC8;
+}
+
+/* Small pill shown next to the record count when one or more column
+   filters are active, so it's clear the table isn't showing every row —
+   clicking it clears every filter at once. */
+.filter-active-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #1D5E9C;
+  background: #EFF5FC;
+  border: 1px solid #D7E1EF;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.filter-active-pill:hover {
+  background: #DCE8F7;
+}
